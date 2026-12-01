@@ -1,7 +1,7 @@
 # EXPT 2 - Verification of Logic Gates
-### SIMULATION AND VERIFICATION OF NAND, NOR, XOR GATES
+### SIMULATION AND VERIFICATION OF AND,OR,NOT,NAND, NOR, XOR GATES
 ## Aim
-To design, implement, and verify the functionality of basic NAND, NOR, and XOR logic gates using Verilog HDL, and verify the functionality using Synopsys VCS and DVE.
+To design, implement, and verify the functionality of basic AND,OR,NOT,NAND, NOR, and XOR logic gates using Verilog HDL, and verify the functionality using Synopsys VCS and DVE.
 # Software Required
 •	Synopsys VCS
 •	Synopsys DVE
@@ -9,10 +9,12 @@ To design, implement, and verify the functionality of basic NAND, NOR, and XOR l
 •	Verilog HDL
 # Boolean Function
 The basic logic gates realize the following Boolean functions:
-
-•	AND: Y_NAND = ~(a & b)
-•	OR: Y_NOR = ~(a | b)
-•	NOT: Y_XOR = a ^ b
+• AND: y_and  = a & b;
+• OR: y_or   = a | b;
+• NOT: assign y_not  = ~a;
+•	NAND: Y_NAND = ~(a & b)
+•	NOR: Y_NOR = ~(a | b)
+•	XOR: Y_XOR = a ^ b
 
 # Theory / Synopsis
 Logic gates are the basic building blocks of digital systems. NAND and NOR are universal gates. XOR produces 1 when its inputs differ, while XNOR produces 1 when its inputs are equal.
