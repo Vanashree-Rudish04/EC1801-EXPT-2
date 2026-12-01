@@ -22,52 +22,52 @@ logic_gates.v	Logic-gate RTL
 logic_gates_tb.v	All input combinations and VCD generation
  # Verilog  Program
  ```
- module basic_gates (
+module logic_gates (
     input  wire a,
     input  wire b,
+    output wire y_and,
+    output wire y_or,
+    output wire y_not,
     output wire y_nand,
     output wire y_nor,
     output wire y_xor
 );
+    assign y_and  = a & b;
+    assign y_or   = a | b;
+    assign y_not  = ~a;
     assign y_nand = ~(a & b);
     assign y_nor  = ~(a | b);
-    assign y_xor  =  a ^ b;
+    assign y_xor  = a ^ b;
 endmodule
  ```
 
 # **Test Bench Program**
 ```
-module tb2;
-    reg  a, b;
-    wire y_nand, y_nor, y_xor;
+module logic_gates_tb;
+    reg a, b;
+    wire y_and, y_or, y_not, y_nand, y_nor, y_xor;
 
-    basic_gates uut (
-        .a(a),
-        .b(b),
-        .y_nand(y_nand),
-        .y_nor(y_nor),
-        .y_xor(y_xor)
+    logic_gates uut (
+        .a(a), .b(b),
+        .y_and(y_and), .y_or(y_or), .y_not(y_not),
+        .y_nand(y_nand), .y_nor(y_nor), .y_xor(y_xor)
     );
 
     initial begin
-        $dumpfile("basic_gates.vcd");
-        $dumpvars(0, tb2);
-
-        $monitor("Time=%0t a=%b b=%b | NAND=%b NOR=%b XOR=%b",
-                 $time, a, b, y_nand, y_nor, y_xor);
-
-        a = 0; b = 0; #10;
-        a = 0; b = 1; #10;
-        a = 1; b = 0; #10;
-        a = 1; b = 1; #10;
-
+        $monitor("a=%b b=%b | AND=%b OR=%b NOT(a)=%b NAND=%b NOR=%b XOR=%b",
+                  a, b, y_and, y_or, y_not, y_nand, y_nor, y_xor);
+        a=0; b=0; #10;
+        a=0; b=1; #10;
+        a=1; b=0; #10;
+        a=1; b=1; #10;
         $finish;
     end
 endmodule
 
 ```
  
-<img width="1237" height="497" alt="image_1c91cbf3 (1)" src="https://github.com/user-attachments/assets/b9069348-d593-40f4-acb8-2d0a45fd630d" />
+<img width="950" height="491" alt="truth_table_logic_gates" src="https://github.com/user-attachments/assets/a3512ad4-c528-484e-a5f5-399b5dfa333e" />
+
 
 
 # Simulation Procedure
@@ -101,6 +101,9 @@ Open the testbench hierarchy.
 Locate the signals: 
 a
 b
+y_AND
+y_OR
+y_NOT
 y_NAND
 y_NOR
 y_XOR
@@ -112,14 +115,15 @@ Verify that y_xor is always the exact complement of a, regardless of b.
 The waveform should agree with the truth table.
 # Expected Result
 The basic logic gates — AND, OR, and NOT — were realized using Verilog HDL:
+y_AND = a & b
+y_OR = a | b 
+y_NOT= ~a
 Y_NAND =  ~(a & b)
 Y_NOR = ~(a | b)
 Y_XOR =  a ^ b
 The design was compiled and simulated using Synopsys VCS, and the functionality was verified using DVE waveform analysis, matching the expected truth table.
 Output
-<img width="1917" height="310" alt="Screenshot 2026-10-29 124355" src="https://github.com/user-attachments/assets/7d7995f2-98b3-444c-846d-a1bb1c90fb37" />
-
-
+<img width="1916" height="255" alt="Screenshot 2026-12-01 165138" src="https://github.com/user-attachments/assets/ef231a91-0f64-4cf5-88dd-a12db2310571" />
 
 
 
@@ -128,7 +132,8 @@ Output
 
 
 # OUTPUT
-<img width="1920" height="1080" alt="Screenshot 2026-10-29 124552" src="https://github.com/user-attachments/assets/9dbdf4d7-6fe0-45bd-b4a0-3d66485189a9" />
+<img width="1638" height="869" alt="dlcd 2 edited" src="https://github.com/user-attachments/assets/feb07b18-2ed8-4295-bb14-d4c612808c18" />
+
 
 
  
